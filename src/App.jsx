@@ -45,7 +45,7 @@ const skillCategories = [
   },
   {
     label: "Frameworks",
-    skills: [".NET", "ASP.NET Core", "React", "Office.js", "Django", "ADO.NET"],
+    skills: [".NET", "ASP.NET Core", "React", "Angular", "Office.js", "Django", "ADO.NET"],
   },
   {
     label: "Databases",
@@ -84,6 +84,7 @@ const coreSkills = [
   { name: ".NET 8 / ASP.NET Core", icon: "⚡", category: "Backend Engineering" },
   { name: "C#", icon: "🔷", category: "Primary Language" },
   { name: "React", icon: "⚛️", category: "Frontend Development" },
+  { name: "Angular", icon: "🔺", category: "Frontend Framework" },
   { name: "PostgreSQL", icon: "🐘", category: "Relational Database" },
   { name: "Office.js", icon: "📎", category: "Office Add-ins" },
   { name: "RESTful APIs", icon: "🌐", category: "Service Design" },
@@ -226,13 +227,14 @@ function App() {
 
             {/* Bio */}
             <p className="hero-text">
-              Software Engineer with 2 years of experience in full-stack development, specialising
-              in <strong>.NET</strong>, <strong>ASP.NET Core</strong>, <strong>React</strong>, and
-              SQL databases. Experienced in developing <strong>REST APIs</strong>, implementing
-              features for <strong>Microsoft Word & Outlook add-ins</strong>, and delivering
-              scalable, production-ready applications in <strong>Agile</strong> environments.
-              Proficient in <strong>Git</strong>, <strong>Azure DevOps</strong>, and modern
-              development practices.
+              Software Engineer with 2+ years of experience in full-stack development, specialising
+              in <strong>.NET</strong>, <strong>ASP.NET Core</strong>, <strong>React</strong>,{" "}
+              <strong>Angular</strong> and SQL databases. Experienced in developing{" "}
+              <strong>REST APIs</strong> and implementing features for{" "}
+              <strong>Microsoft Word &amp; Outlook add-ins</strong>, contributing to legal technology
+              solutions and delivering scalable, production-ready applications in{" "}
+              <strong>Agile</strong> environments. Proficient in <strong>Git</strong>,{" "}
+              <strong>Azure DevOps</strong>, and modern software development practices.
             </p>
 
             {/* CTAs */}
@@ -306,29 +308,33 @@ function App() {
               </div>
 
               <div className="experience-body">
-                <p>
-                  Working across the full stack on legal technology products — focused on robust
-                  API design, multi-tenant data isolation, and desktop-grade Microsoft Office
-                  integrations for enterprise clients.
-                </p>
                 <ul className="achievement-list">
                   <li>
-                    Developed and maintained <strong>.NET 8 / ASP.NET Core</strong> backend
-                    applications using <strong>C#</strong>, <strong>Dapper</strong>,{" "}
-                    <strong>PostgreSQL</strong>, and <strong>REST APIs</strong> for the Playbook
-                    Management System and Compliance Checker in a legal technology platform.
+                    Developed and maintained backend applications and <strong>REST APIs</strong>{" "}
+                    using <strong>C#</strong>, <strong>.NET</strong>, <strong>ASP.NET Core</strong>,{" "}
+                    <strong>Dapper</strong>, and <strong>PostgreSQL</strong>, focusing on scalable,
+                    secure, and maintainable solutions.
                   </li>
                   <li>
-                    Developed features for Microsoft <strong>Word</strong> and{" "}
-                    <strong>Outlook</strong> Add-ins using <strong>React</strong> and{" "}
-                    <strong>Office.js</strong> — implementing AI-powered document editing, contract
-                    compliance validation, email & attachment <strong>PDF conversion</strong>, and
-                    UX enhancements.
+                    Developed and enhanced frontend components using <strong>React</strong> and{" "}
+                    <strong>Angular</strong>, integrating REST APIs to deliver responsive and
+                    user-friendly web application features.
                   </li>
                   <li>
-                    Implemented database migrations, <strong>unit/integration tests</strong>,{" "}
-                    <strong>SonarQube</strong> quality improvements, and collaborated in Agile
-                    teams using <strong>Git</strong> and <strong>Azure DevOps</strong>.
+                    Built Microsoft <strong>Word</strong> and <strong>Outlook</strong> Add-in
+                    features using <strong>React</strong> and <strong>Office.js</strong> — supporting
+                    AI-assisted document editing, smart text replacement, translation, and email &amp;
+                    attachment <strong>PDF conversion</strong>.
+                  </li>
+                  <li>
+                    Implemented database migrations, <strong>unit and integration tests</strong>, and
+                    code quality improvements using <strong>SonarQube</strong> to enhance application
+                    reliability and maintainability.
+                  </li>
+                  <li>
+                    Collaborated with cross-functional teams in <strong>Agile</strong> environments,
+                    using <strong>Git</strong> and <strong>Azure DevOps</strong> for version control,
+                    code reviews, and development workflows.
                   </li>
                 </ul>
               </div>
