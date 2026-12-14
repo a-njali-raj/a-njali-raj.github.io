@@ -1,4 +1,64 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+
+/* ── Dynamic Experience Helper ──────────────────── */
+
+const CAREER_START_DATE = new Date(2024, 8, 1); // Sept 2024
+
+function formatUnit(count, singular, plural) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function getExperienceSummary(startDate, now = new Date()) {
+  if (now <= startDate) {
+    return {
+      years: 0,
+      months: 0,
+      label: "0 mos",
+      yearsPlusLabel: "< 1 Year",
+      isoDuration: "P0M",
+    };
+  }
+
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+
+  if (now.getDate() < startDate.getDate()) {
+    months -= 1;
+  }
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
+
+  const parts = [];
+  if (years > 0) parts.push(formatUnit(years, "yr", "yrs"));
+  if (months > 0 || parts.length === 0) parts.push(formatUnit(months, "mo", "mos"));
+
+  const yearsPlusLabel =
+    years >= 1 ? `${years}+ ${years === 1 ? "Year" : "Years"}` : formatUnit(months, "Month", "Months");
+
+  return {
+    years,
+    months,
+    label: parts.join(" "),
+    yearsPlusLabel,
+    isoDuration: `P${years}Y${months}M`,
+  };
+}
+
+function useExperienceSummary(startDate) {
+  const [summary, setSummary] = useState(() => getExperienceSummary(startDate));
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setSummary(getExperienceSummary(startDate));
+    }, 60_000);
+
+    return () => clearInterval(intervalId);
+  }, [startDate]);
+
+  return summary;
+}
 
 /* ── Data ─────────────────────────────────────────── */
 
@@ -9,7 +69,7 @@ const projects = [
     category: "Enterprise Legal Tech",
     description:
       "Designed a structured authoring platform that lets legal teams create, version, and distribute negotiation playbooks segmented by jurisdiction — cutting manual review cycles significantly.",
-    tags: [".NET 8", "ASP.NET Core", "Dapper", "PostgreSQL", "Redis"],
+    tags: [ "ASP.NET Core", "Dapper", "PostgreSQL", "REST API"],
   },
   {
     number: "02",
@@ -17,7 +77,7 @@ const projects = [
     category: "Multi-Tenant Security",
     description:
       "Built a rule-based engine that cross-validates contract clauses against regulatory standards, operating in a rigorously isolated multi-tenant environment to keep client data separated.",
-    tags: [".NET", "REST API", "Dapper", "PostgreSQL", "Multi-Tenancy"],
+    tags: [".ASP.NET Core", "REST API", "Dapper", "PostgreSQL"],
   },
   {
     number: "03",
@@ -25,7 +85,7 @@ const projects = [
     category: "Office Productivity",
     description:
       "Shipped a Microsoft Word add-in that embeds AI-assisted document rewriting, inline translation, and context-sensitive suggestions directly into the editing experience via Office.js.",
-    tags: ["React", "Office.js", "JavaScript", "AI Services"],
+    tags: ["React", "Office.js", "JavaScript"],
   },
   {
     number: "04",
@@ -37,7 +97,7 @@ const projects = [
   },
 ];
 
-/* Skill categories directly from resume */
+/* Skill categories directly from resume & LinkedIn core areas */
 const skillCategories = [
   {
     label: "Languages",
@@ -45,11 +105,11 @@ const skillCategories = [
   },
   {
     label: "Frameworks",
-    skills: [".NET", "ASP.NET Core", "React", "Angular", "Office.js", "Django", "ADO.NET"],
+    skills: ["ASP.NET Core", "React", "Angular", "Office.js", "Django", "ADO.NET"],
   },
   {
     label: "Databases",
-    skills: ["PostgreSQL", "MySQL"],
+    skills: ["MySQL", "PostgreSQL"],
   },
   {
     label: "Frontend",
@@ -66,28 +126,35 @@ const skillCategories = [
       "Storybook",
       "Visual Studio",
       "Figma",
+      "Confluence",
       "SonarQube",
     ],
   },
   {
     label: "AI-Assisted Dev",
-    skills: ["GitHub Copilot", "Claude AI", "Antigravity"],
+    skills: ["GitHub Copilot", "Claude AI"],
   },
   {
     label: "Concepts",
     skills: ["REST APIs", "OOP", "SDLC", "Agile", "CI/CD", "JSON", "XML"],
   },
+  {
+    label: "Delivery & Leadership",
+    skills: ["Backup Lead", "Team Coordination", "Task Tracking", "Project Delivery"],
+  },
 ];
 
-/* Core skills kept for hero focus area */
+/* Core skills kept for hero / stack focus area (9 items = balanced 3x3 grid) */
 const coreSkills = [
-  { name: ".NET 8 / ASP.NET Core", icon: "⚡", category: "Backend Engineering" },
+  { name: ".NET / ASP.NET Core", icon: "⚡", category: "Backend Engineering" },
   { name: "C#", icon: "🔷", category: "Primary Language" },
   { name: "React", icon: "⚛️", category: "Frontend Development" },
   { name: "Angular", icon: "🔺", category: "Frontend Framework" },
   { name: "PostgreSQL", icon: "🐘", category: "Relational Database" },
-  { name: "Office.js", icon: "📎", category: "Office Add-ins" },
+  { name: "Dapper", icon: "🗄️", category: "Micro-ORM & Data Access" },
+  { name: "Office.js", icon: "📎", category: "Word & Outlook Add-ins" },
   { name: "RESTful APIs", icon: "🌐", category: "Service Design" },
+  { name: "Azure DevOps & Git", icon: "🔁", category: "Agile & CI/CD" },
 ];
 
 const education = [
@@ -111,7 +178,7 @@ const education = [
 
 const certifications = [
   {
-    title: "AWS Academy Graduate",
+    title: "AWS Academy Graduate (Cloud)",
     issuer: "Amazon Web Services",
     detail: "Cloud Foundations",
     icon: "☁️",
@@ -119,11 +186,11 @@ const certifications = [
   {
     title: "Cloud Computing",
     issuer: "NPTEL — IIT Kanpur",
-    detail: "Elite Certification",
+    detail: "Cloud Computing Certification",
     icon: "🎓",
   },
   {
-    title: "IT Academy Program",
+    title: "VMware IT Academy",
     issuer: "VMware",
     detail: "Virtualization & Cloud",
     icon: "🖥️",
@@ -140,17 +207,17 @@ const focusAreas = [
   {
     icon: "🖥️",
     title: "Backend Systems & APIs",
-    desc: "Scalable REST services, schema design & efficient data access",
+    desc: "ASP.NET Core REST APIs, Dapper, PostgreSQL & database migrations",
   },
   {
     icon: "⚛️",
-    title: "React & Web Frontends",
-    desc: "Component-driven SPAs and responsive UI development",
+    title: "React & Angular Frontends",
+    desc: "Responsive, component-driven web applications & clean API integration",
   },
   {
     icon: "📎",
     title: "Microsoft Office Add-ins",
-    desc: "Productivity extensions for Word & Outlook via Office.js",
+    desc: "AI-assisted Word & Outlook productivity features via Office.js",
   },
 ];
 
@@ -178,6 +245,7 @@ function ArrowUpRight() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const experience = useExperienceSummary(CAREER_START_DATE);
 
   return (
     <div className="site">
@@ -204,6 +272,7 @@ function App() {
             <a href="#stack" onClick={closeMenu}>Skills</a>
             <a href="#education" onClick={closeMenu}>Education</a>
             <a href="#certifications" onClick={closeMenu}>Certifications</a>
+            <a href="#about" onClick={closeMenu}>About</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </div>
         </nav>
@@ -216,7 +285,7 @@ function App() {
             {/* Status badge */}
             <div className="eyebrow">
               <span className="status-dot" />
-              <span className="status-text">SOFTWARE ENGINEER · KERALA, INDIA</span>
+              <span className="status-text">SOFTWARE ENGINEER · TRIVANDRUM, KERALA</span>
             </div>
 
             {/* Headline */}
@@ -227,7 +296,7 @@ function App() {
 
             {/* Bio */}
             <p className="hero-text">
-              Software Engineer with 2+ years of experience in full-stack development, specialising
+              Software Engineer with 2+ years of experience in full-stack development, specializing
               in <strong>.NET</strong>, <strong>ASP.NET Core</strong>, <strong>React</strong>,{" "}
               <strong>Angular</strong> and SQL databases. Experienced in developing{" "}
               <strong>REST APIs</strong> and implementing features for{" "}
@@ -262,21 +331,23 @@ function App() {
             <div className="stats-bar">
               <div className="stat-item">
                 <span className="stat-label">EXPERIENCE</span>
-                <strong className="stat-value">~2 Years</strong>
-                <span className="stat-sub">Production Engineering</span>
+                <strong className="stat-value">
+                  <time dateTime={experience.isoDuration}>{experience.yearsPlusLabel}</time>
+                </strong>
+                <span className="stat-sub">{experience.label} · Production</span>
               </div>
               <div className="stat-item">
                 <span className="stat-label">PRIMARY STACK</span>
-                <strong className="stat-value">.NET & React</strong>
-                <span className="stat-sub">Full-Stack Development</span>
+                <strong className="stat-value">.NET &amp; React</strong>
+                <span className="stat-sub">ASP.NET Core · Angular · SQL</span>
               </div>
               <div className="stat-item">
                 <span className="stat-label">SPECIALTY</span>
                 <strong className="stat-value">Office.js</strong>
-                <span className="stat-sub">Word & Outlook Add-ins</span>
+                <span className="stat-sub">Word &amp; Outlook Add-ins</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">CURRENT EMPLOYER</span>
+                <span className="stat-label">CURRENT ROLE</span>
                 <strong className="stat-value">Appfabs</strong>
                 <span className="stat-sub">Software Engineer</span>
               </div>
@@ -289,7 +360,7 @@ function App() {
           <div className="container">
             <SectionHeading
               title="Work Experience"
-              subtitle="Where I've built and what I've shipped"
+              subtitle="Where I've built, coordinated, and shipped production software"
             />
 
             <article className="experience-card">
@@ -302,8 +373,10 @@ function App() {
                   </div>
                 </div>
                 <div className="experience-meta">
-                  <span className="badge-pill">Sept 2024 — Present</span>
-                  <span className="location-text">Kerala, India · Full-Time</span>
+                  <span className="badge-pill">
+                    09/2024 — Present · <time dateTime={experience.isoDuration}>{experience.label}</time>
+                  </span>
+                  <span className="location-text">Trivandrum, Kerala · Full-Time</span>
                 </div>
               </div>
 
@@ -311,9 +384,9 @@ function App() {
                 <ul className="achievement-list">
                   <li>
                     Developed and maintained backend applications and <strong>REST APIs</strong>{" "}
-                    using <strong>C#</strong>, <strong>.NET</strong>, <strong>ASP.NET Core</strong>,{" "}
-                    <strong>Dapper</strong>, and <strong>PostgreSQL</strong>, focusing on scalable,
-                    secure, and maintainable solutions.
+                    using <strong>C#</strong>, <strong>ASP.NET Core</strong>,{" "}
+                    <strong>Dapper (Micro-ORM)</strong>, and <strong>PostgreSQL</strong>, focusing on
+                    scalable, secure, and maintainable solutions.
                   </li>
                   <li>
                     Developed and enhanced frontend components using <strong>React</strong> and{" "}
@@ -322,8 +395,8 @@ function App() {
                   </li>
                   <li>
                     Built Microsoft <strong>Word</strong> and <strong>Outlook</strong> Add-in
-                    features using <strong>React</strong> and <strong>Office.js</strong> — supporting
-                    AI-assisted document editing, smart text replacement, translation, and email &amp;
+                    features using <strong>React</strong> and <strong>Office.js</strong> supporting
+                    AI-assisted document editing, smart text replacement, translation, and email and
                     attachment <strong>PDF conversion</strong>.
                   </li>
                   <li>
@@ -335,6 +408,11 @@ function App() {
                     Collaborated with cross-functional teams in <strong>Agile</strong> environments,
                     using <strong>Git</strong> and <strong>Azure DevOps</strong> for version control,
                     code reviews, and development workflows.
+                  </li>
+                  <li>
+                    Took on <strong>Backup Lead</strong> responsibilities alongside engineering
+                    delivery — supporting team coordination, tracking task progress, facilitating
+                    communication, following up on deliverables, and helping address blockers.
                   </li>
                 </ul>
               </div>
@@ -490,30 +568,39 @@ function App() {
 
             <div className="about-content">
               <p>
-                I'm a software engineer who gravitates toward the backend — designing APIs,
-                modelling data, and building systems that hold up under real-world conditions.
-                I care about clean interfaces and readable code, finding equal satisfaction in
-                a well-structured schema and a smooth user interaction.
+                I'm a Software Engineer with 2+ years of full-stack development experience at{" "}
+                <strong>Appfabs Innovation Pvt. Ltd.</strong>, contributing to legal technology
+                solutions and production-ready applications in Agile environments. My work spans{" "}
+                <strong>ASP.NET Core</strong> backend systems, <strong>REST APIs</strong>,{" "}
+                <strong>Dapper</strong>, <strong>PostgreSQL</strong>, <strong>React</strong>,{" "}
+                <strong>Angular</strong>, and Microsoft Word and Outlook add-ins built with{" "}
+                <strong>Office.js</strong>.
               </p>
               <p>
-                My academic path — an <strong>MCA from APJ Abdul Kalam Technological University</strong>{" "}
-                (CGPA 8.44) preceded by a <strong>B.Sc. in Mathematics from Kerala University</strong>{" "}
-                (CGPA 7.88) — gave me a strong analytical foundation that shapes how I reason
-                about system design, performance trade-offs, and debugging.
+                Alongside my technical responsibilities, I take on <strong>Backup Lead</strong>{" "}
+                responsibilities — supporting team coordination, tracking task progress,
+                facilitating communication, following up on deliverables, and helping address
+                blockers to ensure smooth project execution.
+              </p>
+              <p>
+                Backed by an <strong>MCA from APJ Abdul Kalam Technological University</strong>{" "}
+                (CGPA 8.44) and a <strong>B.Sc. in Mathematics from Kerala University</strong>{" "}
+                (CGPA 7.88), I enjoy collaborating with cross-functional teams, solving technical
+                challenges, and contributing to effective project delivery.
               </p>
 
               <div className="about-highlights">
                 <div className="highlight-box">
+                  <span>CURRENT ROLE</span>
+                  <strong>Software Engineer</strong>
+                </div>
+                <div className="highlight-box">
                   <span>EDUCATION</span>
-                  <strong>MCA & B.Sc. Math</strong>
+                  <strong>MCA &amp; B.Sc. Mathematics</strong>
                 </div>
                 <div className="highlight-box">
                   <span>BASED IN</span>
-                  <strong>Kerala, India</strong>
-                </div>
-                <div className="highlight-box">
-                  <span>PHILOSOPHY</span>
-                  <strong>Understand · Build · Refine</strong>
+                  <strong>Trivandrum, Kerala</strong>
                 </div>
               </div>
             </div>
